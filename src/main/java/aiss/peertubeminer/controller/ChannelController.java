@@ -54,6 +54,9 @@ public class ChannelController {
     @Value("${videominer.uri}")
     private String videominerUri;
 
+    @Value("${videominer.api.key}")
+    private String apiKey;
+
 
 
     @Operation(
@@ -121,9 +124,20 @@ public class ChannelController {
         // --- FASE 2: TRANSFORMACIÓN ---
         VMChannel vmChannel = Transformer.transformChannel(ptChannel);
 
-        // --- FASE 3: CARGA (Enviar a VideoMiner) ---
-        // (Asegúrate de tener VideoMiner arrancado en el puerto 8080)
-        ResponseEntity<VMChannel> response = restTemplate.postForEntity(videominerUri, vmChannel, VMChannel.class);
+
+        org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
+        headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
+        headers.set("X-API-KEY", apiKey);
+
+
+        org.springframework.http.HttpEntity<VMChannel> requestEntity = new org.springframework.http.HttpEntity<>(vmChannel, headers);
+
+        ResponseEntity<VMChannel> response = restTemplate.exchange(
+                videominerUri,
+                org.springframework.http.HttpMethod.POST,
+                requestEntity,
+                VMChannel.class
+        );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response.getBody());
     }
