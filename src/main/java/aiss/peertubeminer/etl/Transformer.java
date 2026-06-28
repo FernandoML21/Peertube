@@ -32,15 +32,26 @@ public class Transformer {
 
         return vmChannel;
     }
-    public static VMThumbnail transformThumbnail(Video ptVideo) {
-        if (ptVideo.getThumbnailPath() == null) return null;
+    // --- Transformar Thumbnails de PeerTube ---
+    public static List<VMThumbnail> transformThumbnails(Video ptVideo) {
+        List<VMThumbnail> thumbnails = new ArrayList<>();
 
-        VMThumbnail vmThumbnail = new VMThumbnail();
-        // thumbnailPath es relativa, construimos la URL completa
-        vmThumbnail.setUrl("https://peertube.tv" + ptVideo.getThumbnailPath());
-        vmThumbnail.setThumbnailUrl("https://peertube.tv" + ptVideo.getPreviewPath());
+        if (ptVideo.getThumbnailPath() != null) {
+            VMThumbnail thumbnail = new VMThumbnail();
+            thumbnail.setUrl("https://peertube.tv" + ptVideo.getThumbnailPath());
+            thumbnail.setSizeType("thumbnail");
+            thumbnails.add(thumbnail);
+        }
 
-        return vmThumbnail;}
+        if (ptVideo.getPreviewPath() != null) {
+            VMThumbnail preview = new VMThumbnail();
+            preview.setUrl("https://peertube.tv" + ptVideo.getPreviewPath());
+            preview.setSizeType("preview");
+            thumbnails.add(preview);
+        }
+
+        return thumbnails;
+    }
     // --- 2. Transformar Vídeo ---
     public static VMVideo transformVideo(Video ptVideo) {
         if (ptVideo == null) return null;
@@ -50,8 +61,7 @@ public class Transformer {
         vmVideo.setId(ptVideo.getId());
         vmVideo.setName(ptVideo.getName());
         vmVideo.setDescription(ptVideo.getDescription());
-        vmVideo.setThumbnail(transformThumbnail(ptVideo));
-
+        vmVideo.setThumbnails(transformThumbnails(ptVideo));
         // Mapeamos publishedAt a nuestro releaseTime[cite: 15]
         vmVideo.setReleaseTime(ptVideo.getPublishedAt());
 
