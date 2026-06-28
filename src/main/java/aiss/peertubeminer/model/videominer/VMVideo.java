@@ -27,8 +27,8 @@ public class VMVideo {
     @JsonProperty("user")
     private VMUser author;
 
-    @JsonProperty("thumbnail")
-    private VMThumbnail thumbnail;
+    @JsonProperty("thumbnails")
+    private List<VMThumbnail> thumbnails;
 
 
 
@@ -54,8 +54,8 @@ public class VMVideo {
     public VMUser getAuthor() { return author; }
     public void setAuthor(VMUser author) { this.author = author; }
 
-    public VMThumbnail getThumbnail() { return thumbnail; }
-    public void setThumbnail(VMThumbnail thumbnail) { this.thumbnail = thumbnail; }
+    public List<VMThumbnail> getThumbnails() { return thumbnails; }
+    public void setThumbnails(List<VMThumbnail> thumbnails) { this.thumbnails = thumbnails;}
 
 
 }
